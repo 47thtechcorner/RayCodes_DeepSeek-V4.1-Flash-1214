@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Bug Audit — {{image_name}}</title>
+  <style>
+    body {
+      background: #060913;
+      color: #F1F5F9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      margin: 0;
+      padding: 28px;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi {
+      background: #0C1322;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #00E5C3;
+      font-family: Consolas, monospace;
+    }
+
+    .kpi-lbl {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: #0C1322;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 0 0 6px;
+      color: #FFFFFF;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-bottom: 16px;
+    }
+
+    .img-stage {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .img-stage img {
+      width: 100%;
+      display: block;
+    }
+
+    .img-stage svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hotspot-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hotspot {
+      background: #080E1B;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .hotspot strong {
+      color: #FFD400;
+    }
+
+    .bug-card {
+      background: #080E1B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 15px 17px;
+      margin-bottom: 12px;
+    }
+
+    .bug-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .bug-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #FFFFFF;
+    }
+
+    .sev {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .sev-high {
+      background: rgba(239, 68, 68, 0.18);
+      color: #FCA5A5;
+    }
+
+    .sev-medium {
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+    }
+
+    .sev-low {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6EE7B7;
+    }
+
+    .bug-loc {
+      font-size: 13px;
+      color: #38BDF8;
+      margin-bottom: 5px;
+      font-family: Consolas, monospace;
+    }
+
+    .bug-desc {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .bug-fix {
+      font-size: 13px;
+      color: #00E5C3;
+      background: rgba(0, 229, 195, 0.08);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+    }
+
+    @media (max-width: 960px) {
+
+      .grid,
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-val">{{bug_count}}</div>
+        <div class="kpi-lbl">UI Issues Detected</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val" style="color:#FCA5A5;">{{high_count}}</div>
+        <div class="kpi-lbl">High Severity</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val" style="color:#FCD34D;">{{med_count}}</div>
+        <div class="kpi-lbl">Medium Severity</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">{{model_name}}</div>
+        <div class="kpi-lbl">Vision Model Endpoint</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h1>Inspected UI Screenshot (Spatial Targets)</h1>
+        <div class="meta">Source: {{image_name}} · Normalized [x, y] Coordinate Grounding</div>
+        <div class="img-stage">
+          <img src="../inputs/{{image_name}}" alt="Audited UI Screenshot">
+          <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">{{markers_svg}}</svg>
+        </div>
+        <div class="hotspot-list">
+          <div class="hotspot"><strong>Target ① &amp; ②:</strong> Left-clipped <code>.com/albertkx/...</code> (Line 48)
+            &amp; right-clipped <code>Self-supervise</code> (Line 7)</div>
+          <div class="hotspot"><strong>Target ③:</strong> Unrendered Markdown <code>**Paper:**</code> &amp;
+            <code>mailto:</code> links (Lines 49–51)</div>
+          <div class="hotspot"><strong>Target ④ &amp; ⑤:</strong> Pink callout arrow near <code>Datasets</code> &amp;
+            faint <code>Models</code> checkbox</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h1>Detected Issues &amp; CSS/Code Fixes</h1>
+        <div class="meta">Structured visual inspection via DeepSeek-V4.1-Flash</div>
+        {{bug_cards}}
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+Project: Local Document Search Assistant for Windows (4GB VRAM / 16GB RAM)
+Goal: Build a fast, offline-capable Python CLI tool that indexes local Markdown, PDF, and Python files into a lightweight SQLite FTS5 + embedding index, exposes a clean query interface, and verifies search accuracy with automated pytest checks.
+Constraints:
+- Must run without CUDA or heavy >2GB local models.
+- Must handle malformed UTF-8 files gracefully.
+- Must complete indexing of 500 files under 5 seconds.
+Deliverable: Coordinated architecture plan, implementation checklist, and test verification criteria.
+

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Bug Audit — 1_ui_bug_audit.png</title>
+<style>
+  body { background: #060913; color: #F1F5F9; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 28px; }
+  .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { background: #0C1322; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px 18px; }
+  .kpi-val { font-size: 24px; font-weight: 800; color: #00E5C3; font-family: Consolas, monospace; }
+  .kpi-lbl { font-size: 13px; color: #94A3B8; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 22px; align-items: start; }
+  .panel { background: #0C1322; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px; }
+  h1 { font-size: 22px; margin: 0 0 6px; color: #FFFFFF; }
+  .meta { font-size: 13px; color: #94A3B8; margin-bottom: 16px; }
+  .img-stage { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); }
+  .img-stage img { width: 100%; display: block; }
+  .img-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hotspot-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .hotspot { background: #080E1B; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #CBD5E1; }
+  .hotspot strong { color: #FFD400; }
+  .bug-card { background: #080E1B; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 15px 17px; margin-bottom: 12px; }
+  .bug-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .bug-title { font-weight: 700; font-size: 15px; color: #FFFFFF; }
+  .sev { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; }
+  .sev-high { background: rgba(239,68,68,0.18); color: #FCA5A5; }
+  .sev-medium { background: rgba(245,158,11,0.18); color: #FCD34D; }
+  .sev-low { background: rgba(16,185,129,0.18); color: #6EE7B7; }
+  .bug-loc { font-size: 13px; color: #38BDF8; margin-bottom: 5px; font-family: Consolas, monospace; }
+  .bug-desc { font-size: 14px; color: #CBD5E1; margin-bottom: 8px; line-height: 1.5; }
+  .bug-fix { font-size: 13px; color: #00E5C3; background: rgba(0,229,195,0.08); padding: 9px 11px; border-radius: 8px; font-family: Consolas, monospace; }
+  @media (max-width: 960px) { .grid, .kpi-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-val">5</div><div class="kpi-lbl">UI Issues Detected</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#FCA5A5;">2</div><div class="kpi-lbl">High Severity</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#FCD34D;">2</div><div class="kpi-lbl">Medium Severity</div></div>
+      <div class="kpi"><div class="kpi-val">kado</div><div class="kpi-lbl">Vision Model Endpoint</div></div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h1>Inspected UI Screenshot (Spatial Targets)</h1>
+        <div class="meta">Source: 1_ui_bug_audit.png · Normalized [x, y] Coordinate Grounding</div>
+        <div class="img-stage">
+          <img src="../inputs/1_ui_bug_audit.png" alt="Audited UI Screenshot">
+          <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <g><ellipse cx="955" cy="935" rx="34" ry="62" fill="rgba(239,68,68,0.16)" stroke="#EF4444" stroke-width="5"/><circle cx="955" cy="845" r="22" fill="#EF4444"/><text x="955" y="854" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800">1</text></g>
+            <g><ellipse cx="222" cy="635" rx="32" ry="58" fill="rgba(239,68,68,0.16)" stroke="#EF4444" stroke-width="5"/><circle cx="222" cy="548" r="22" fill="#EF4444"/><text x="222" y="557" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800">2</text></g>
+            <g><ellipse cx="365" cy="435" rx="38" ry="66" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="5"/><circle cx="365" cy="340" r="22" fill="#F59E0B"/><text x="365" y="349" text-anchor="middle" fill="#060913" font-size="24" font-weight="800">3</text></g>
+            <g><ellipse cx="105" cy="215" rx="30" ry="55" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="5"/><circle cx="105" cy="132" r="22" fill="#F59E0B"/><text x="105" y="141" text-anchor="middle" fill="#060913" font-size="24" font-weight="800">4</text></g>
+            <g><ellipse cx="36" cy="172" rx="24" ry="44" fill="rgba(16,185,129,0.16)" stroke="#10B981" stroke-width="5"/><circle cx="36" cy="100" r="22" fill="#10B981"/><text x="36" y="109" text-anchor="middle" fill="#060913" font-size="24" font-weight="800">5</text></g>
+          </svg>
+        </div>
+        <div class="hotspot-list">
+          <div class="hotspot"><strong>Target ① &amp; ②:</strong> Right-clipped <code>Self-supervise</code> (Line 7) &amp; left-clipped <code>e = "ALBERT"</code> / <code>.com/albertkx/</code></div>
+          <div class="hotspot"><strong>Target ③:</strong> Unrendered Markdown <code>**Paper:**</code> &amp; <code>mailto:</code> links (Lines 49–51)</div>
+          <div class="hotspot"><strong>Target ④ &amp; ⑤:</strong> Pink callout arrow near <code>Datasets</code> &amp; faint <code>Models</code> checkbox</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h1>Detected Issues &amp; CSS/Code Fixes</h1>
+        <div class="meta">Structured visual inspection via DeepSeek-V4.1-Flash</div>
+        <div class="bug-card">
+          <div class="bug-head"><span class="bug-title">① Right-edge hard clipping on long Python snippet lines</span><span class="sev sev-high">high</span></div>
+          <div class="bug-loc">[955, 935] · Card 2 (docs-demos / albert-base-v2 &gt; app.py), Lines 5 &amp; 7</div>
+          <div class="bug-desc">Line 5 cuts off at <code>the links</code> and Line 7 clips mid-word at <code>Self-supervise</code> against the card border with no ellipsis, fade mask, or horizontal scrollbar.</div>
+          <div class="bug-fix">pre.code-snippet { overflow-x: auto; white-space: pre; scrollbar-gutter: stable; }</div>
+        </div>
+        <div class="bug-card">
+          <div class="bug-head"><span class="bug-title">② Left-side context truncation removes variable &amp; domain prefixes</span><span class="sev sev-high">high</span></div>
+          <div class="bug-loc">[222, 635] · Card 1 Line 48 (.com/albertkx/...) &amp; Card 2 Line 3 (e = "ALBERT")</div>
+          <div class="bug-desc">Snippet windowing slices the start of lines mid-token, leaving <code>.com/albertkx/Berkeley-Crossword-Solver</code> and <code>e = "ALBERT"</code> without a leading <code>...</code> indicator.</div>
+          <div class="bug-fix">Prepend leading ellipsis ("…") when snippet_start_col &gt; 0 and wrap at token boundaries.</div>
+        </div>
+        <div class="bug-card">
+          <div class="bug-head"><span class="bug-title">③ Raw unrendered Markdown &amp; HTML markup exposed in search preview</span><span class="sev sev-medium">medium</span></div>
+          <div class="bug-loc">[365, 435] · Card 1 Lines 49–51 (**Paper:**, [Albert Xu](mailto:...))</div>
+          <div class="bug-desc">Search excerpt renders raw <code>**</code> bold syntax, <code>mailto:</code> links, and inline <code>&lt;a href=...&gt;</code> tags as plain gray text, reducing scannability.</div>
+          <div class="bug-fix">Strip or syntax-highlight non-code README excerpts while keeping raw mode for .py files.</div>
+        </div>
+        <div class="bug-card">
+          <div class="bug-head"><span class="bug-title">④ Pink directional arrow overlay overlaps whitespace near Datasets</span><span class="sev sev-medium">medium</span></div>
+          <div class="bug-loc">[105, 215] · Left sidebar, beside "Models" and "Datasets" checkboxes</div>
+          <div class="bug-desc">A bright magenta arrow points toward the checked <code>Datasets</code> filter; the model flags it as an unintended UI overlay element rather than a user annotation.</div>
+          <div class="bug-fix">Exclude documentation callout arrows from production DOM or render them in a toggleable layer.</div>
+        </div>
+        <div class="bug-card">
+          <div class="bug-head"><span class="bug-title">⑤ Low contrast on unchecked filter &amp; missing active search border</span><span class="sev sev-low">low</span></div>
+          <div class="bug-loc">[36, 172] · "Models" checkbox &amp; top search bar ("albert")</div>
+          <div class="bug-desc">The unchecked <code>Models</code> square uses a faint gray fill with no border, and the active search bar lacks a distinct focus ring around the cursor.</div>
+          <div class="bug-fix">.search-input:focus-within { outline: 2px solid #3B82F6; } .chk-unchecked { border: 1px solid #94A3B8; }</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
